@@ -15,7 +15,7 @@ export const PROFILE = {
     label: 'github.com/harsh-mandloi',
     url: 'https://github.com/harsh-mandloi',
   },
-  resumeUrl: '/Harsh_Mandloi_Resume.pdf',
+  resumeUrl: './Harsh_Mandloi_Resume.pdf',
   availability: 'Open to Entry-Level SDE & Full-Stack Roles (2026 Grad)',
   summary:
     'Computer Science undergraduate (B.Tech, 2022–2026) with hands-on experience in full-stack web development, backend fundamentals, SQL databases, Python, and data analytics. Proficient in Python, C++, and C with a strong understanding of data structures, relational databases, and application logic.',
@@ -147,14 +147,6 @@ export const TECH_STACKS = [
     usedIn: ['Infosys Portal', 'Web Projects'],
   },
   {
-    id: 'typescript',
-    name: 'TypeScript',
-    category: 'languages',
-    level: 'Applied',
-    summary: 'Type-safe React + Vite frontend development & component interfaces.',
-    usedIn: ['Deepfake Analysis'],
-  },
-  {
     id: 'tailwind',
     name: 'Tailwind CSS',
     category: 'web',
@@ -253,6 +245,7 @@ export const EXPERIENCE = [
     location: 'India',
     period: 'Aug 2025 – Oct 2025',
     projectTitle: 'Pet Adoption and Rescue Management Portal',
+    repoUrl: 'https://github.com/harsh-mandloi/Pet_rescue_portal-infosys',
     stack: [
       'Python',
       'Django',
@@ -304,16 +297,16 @@ export const PROJECTS = [
     period: 'Frontend & Vision',
     repoUrl: 'https://github.com/harsh-mandloi/deepfake-analysis',
     summary:
-      'Interactive React + TypeScript + Vite web application analyzing facial movements, lip-sync accuracy, blinking patterns, lighting consistency, and audio-visual alignment to flag manipulated videos.',
-    stack: ['React.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'JavaScript', 'Node.js'],
+      'Interactive React + Vite web application analyzing facial movements, lip-sync accuracy, blinking patterns, lighting consistency, and audio-visual alignment to flag manipulated videos.',
+    stack: ['React.js', 'Tailwind CSS', 'Vite', 'JavaScript', 'Node.js'],
     metrics: [
       { label: 'Signals Analyzed', value: '5+ Vectors' },
       { label: 'Collaboration', value: '2-Member Team' },
-      { label: 'Frontend', value: 'React + TS' },
+      { label: 'Frontend', value: 'React.js' },
     ],
     bullets: [
       'Developed a web-based deepfake video detection system using image processing techniques to detect and flag manipulated video content.',
-      'Designed and built a React.js, TypeScript, and Tailwind CSS interface powered by Vite and paired with a Node/nodemon server workflow analyzing facial movements, lip-sync accuracy, blinking patterns, lighting inconsistencies, and audio-visual alignment.',
+      'Designed and built a React.js and Tailwind CSS interface powered by Vite and paired with a Node/nodemon server workflow analyzing facial movements, lip-sync accuracy, blinking patterns, lighting inconsistencies, and audio-visual alignment.',
       'Collaborated within a 2-member development team to implement a multi-parameter visual analysis workflow distinguishing authentic from altered video content.',
     ],
   },
@@ -324,6 +317,7 @@ export const PROJECTS = [
     category: 'Django & PostgreSQL',
     badge: 'Infosys Limited',
     period: 'Aug 2025 – Oct 2025',
+    repoUrl: 'https://github.com/harsh-mandloi/Pet_rescue_portal-infosys',
     summary:
       'Production-oriented rescue tracking and pet adoption backend & portal engineered with Django REST Framework, JWT auth, PostgreSQL optimization, and automated alerts.',
     stack: ['Django', 'DRF', 'PostgreSQL', 'JWT', 'Google Gemini API', 'Python-Dotenv'],

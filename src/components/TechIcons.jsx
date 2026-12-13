@@ -109,15 +109,6 @@ export function TechIcon({ id, size = 24 }) {
           </text>
         </svg>
       );
-    case 'typescript':
-      return (
-        <svg width={s} height={s} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="4" y="4" width="24" height="24" rx="4" fill="#3178C6" />
-          <text x="17.5" y="23" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="800">
-            TS
-          </text>
-        </svg>
-      );
     case 'tailwind':
       return (
         <svg width={s} height={s} viewBox="0 0 32 32" fill="none" aria-hidden="true">

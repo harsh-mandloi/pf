@@ -162,21 +162,33 @@ function ProjectMockupPreview({ projectId }) {
         fontSize: '0.68rem',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-          <ShieldCheck size={13} color="#8F7430" /> Pet Adoption Portal
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.35rem' }}>
+        <span
+          style={{
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.3rem',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <ShieldCheck size={13} color="#8F7430" /> Pet Portal
         </span>
         <span
           style={{
-            padding: '0.15rem 0.5rem',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.25rem',
+            padding: '0.15rem 0.48rem',
             borderRadius: '999px',
             background: '#FFFFFF',
             border: '1px solid #D9CA9E',
-            fontSize: '0.58rem',
+            fontSize: '0.55rem',
             fontWeight: 600,
+            whiteSpace: 'nowrap',
           }}
         >
-          Infosys Internship
+          <Github size={10} /> Pet_rescue_portal-infosys
         </span>
       </div>
 

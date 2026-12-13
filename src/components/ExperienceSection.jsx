@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { EXPERIENCE } from '../data/portfolioData';
 
 export default function ExperienceSection() {
@@ -56,6 +57,32 @@ export default function ExperienceSection() {
             >
               Project: {item.projectTitle}
             </p>
+
+            {item.repoUrl && (
+              <div style={{ marginTop: '0.65rem' }}>
+                <a
+                  href={item.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.38rem',
+                    padding: '0.34rem 0.82rem',
+                    borderRadius: '999px',
+                    background: '#FAF5E4',
+                    border: '1px solid #D9CA9E',
+                    fontSize: '0.76rem',
+                    fontWeight: 600,
+                    color: '#1C1B17',
+                  }}
+                >
+                  <Github size={13} aria-hidden="true" />
+                  <span>GitHub Repository</span>
+                  <ArrowUpRight size={13} color="#8F7430" aria-hidden="true" />
+                </a>
+              </div>
+            )}
           </div>
 
           <div>

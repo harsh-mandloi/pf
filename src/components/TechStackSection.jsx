@@ -7,7 +7,7 @@ export default function TechStackSection() {
   const [activeCategory, setActiveCategory] = useState('all');
 
   const specialized = TECH_STACKS.filter((item) =>
-    ['python', 'cpp', 'typescript', 'sql', 'django', 'postgresql', 'pandas-numpy', 'gemini'].includes(
+    ['python', 'cpp', 'c', 'sql', 'django', 'postgresql', 'pandas-numpy', 'gemini'].includes(
       item.id
     )
   );
