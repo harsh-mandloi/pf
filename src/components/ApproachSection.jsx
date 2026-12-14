@@ -36,7 +36,7 @@ export default function ApproachSection() {
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, x: -32 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
+          viewport={{ once: false, amount: 'some' }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           style={{ justifySelf: 'end', textAlign: 'right', maxWidth: '300px' }}
         >
@@ -153,7 +153,7 @@ export default function ApproachSection() {
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, x: 32 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
+          viewport={{ once: false, amount: 'some' }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           style={{ maxWidth: '300px' }}
         >

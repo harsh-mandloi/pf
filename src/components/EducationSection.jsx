@@ -20,7 +20,7 @@ export default function EducationSection() {
             key={edu.id}
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.22 }}
+            viewport={{ once: false, amount: 'some' }}
             transition={{ duration: 0.45, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="journey-row"
           >
@@ -129,7 +129,7 @@ export default function EducationSection() {
               key={cert.title}
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94, y: 14 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.25 }}
+              viewport={{ once: false, amount: 'some' }}
               transition={{ duration: 0.35, delay: idx * 0.06 }}
               className="cert-row-card"
             >

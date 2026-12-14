@@ -989,6 +989,14 @@ section {
     grid-template-columns: 1fr;
     text-align: center;
   }
+  .approach-grid > div {
+    justify-self: center !important;
+    text-align: center !important;
+  }
+  .approach-grid svg {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
   .skills-grid-8 {
     grid-template-columns: repeat(4, 1fr);
   }

@@ -25,7 +25,7 @@ export default function ExperienceSection() {
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, x: -32 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
+            viewport={{ once: false, amount: 'some' }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             style={{ position: 'relative', paddingLeft: '1.15rem' }}
           >
@@ -34,7 +34,7 @@ export default function ExperienceSection() {
               aria-hidden="true"
               initial={shouldReduceMotion ? false : { scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
-              viewport={{ once: false, amount: 0.25 }}
+              viewport={{ once: false, amount: 'some' }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 position: 'absolute',
@@ -121,7 +121,7 @@ export default function ExperienceSection() {
                     shouldReduceMotion ? false : { opacity: 0, x: idx % 2 === 0 ? 28 : -20 }
                   }
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: false, amount: 0.25 }}
+                  viewport={{ once: false, amount: 'some' }}
                   transition={{
                     duration: 0.45,
                     delay: idx * 0.08,
@@ -139,7 +139,7 @@ export default function ExperienceSection() {
                   key={tech}
                   initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.88 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: false, amount: 0.25 }}
+                  viewport={{ once: false, amount: 'some' }}
                   transition={{ duration: 0.25, delay: idx * 0.035 }}
                   style={{
                     padding: '0.22rem 0.65rem',
