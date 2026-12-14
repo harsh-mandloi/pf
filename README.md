@@ -1,6 +1,6 @@
 # Harsh Mandloi — Portfolio
 
-**Live Site:** [https://harsh-mandloi.github.io/pf/](https://harsh-mandloi.github.io/pf/)
+**Live Site:** https://pf-imih.onrender.com/
 
 Personal portfolio web app built with **React**, **Vite**, and **Framer Motion**, showcasing full-stack development projects, technical stacks, internship experience, education, and certifications.
 
