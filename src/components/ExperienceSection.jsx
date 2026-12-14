@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, Download, Github } from 'lucide-react';
 import { EXPERIENCE } from '../data/portfolioData';
 import { SectionHeadingReveal } from './ScrollPrimitives';
 
@@ -83,30 +83,55 @@ export default function ExperienceSection() {
               Project: {item.projectTitle}
             </p>
 
-            {item.repoUrl && (
-              <div style={{ marginTop: '0.65rem' }}>
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  href={item.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.38rem',
-                    padding: '0.34rem 0.82rem',
-                    borderRadius: '999px',
-                    background: '#FAF5E4',
-                    border: '1px solid #D9CA9E',
-                    fontSize: '0.76rem',
-                    fontWeight: 600,
-                    color: '#1C1B17',
-                  }}
-                >
-                  <Github size={13} aria-hidden="true" />
-                  <span>GitHub Repository</span>
-                  <ArrowUpRight size={13} color="#8F7430" aria-hidden="true" />
-                </motion.a>
+            {(item.repoUrl || item.certificateUrl) && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.65rem' }}>
+                {item.repoUrl && (
+                  <motion.a
+                    whileHover={{ y: -2 }}
+                    href={item.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.38rem',
+                      padding: '0.34rem 0.82rem',
+                      borderRadius: '999px',
+                      background: '#FAF5E4',
+                      border: '1px solid #D9CA9E',
+                      fontSize: '0.76rem',
+                      fontWeight: 600,
+                      color: '#1C1B17',
+                    }}
+                  >
+                    <Github size={13} aria-hidden="true" />
+                    <span>GitHub Repository</span>
+                    <ArrowUpRight size={13} color="#8F7430" aria-hidden="true" />
+                  </motion.a>
+                )}
+
+                {item.certificateUrl && (
+                  <motion.a
+                    whileHover={{ y: -2 }}
+                    href={item.certificateUrl}
+                    download={item.certificateDownloadName}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.38rem',
+                      padding: '0.34rem 0.82rem',
+                      borderRadius: '999px',
+                      background: '#FFFFFF',
+                      border: '1px solid #C9B57D',
+                      fontSize: '0.76rem',
+                      fontWeight: 600,
+                      color: '#1C1B17',
+                    }}
+                  >
+                    <Download size={13} color="#8F7430" aria-hidden="true" />
+                    <span>Download Certificate</span>
+                  </motion.a>
+                )}
               </div>
             )}
           </motion.div>

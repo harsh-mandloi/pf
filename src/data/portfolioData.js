@@ -246,6 +246,8 @@ export const EXPERIENCE = [
     period: 'Aug 2025 – Oct 2025',
     projectTitle: 'Pet Adoption and Rescue Management Portal',
     repoUrl: 'https://github.com/harsh-mandloi/Pet_rescue_portal-infosys',
+    certificateUrl: './Infosys_Internship_Certificate.jpg',
+    certificateDownloadName: 'Harsh_Mandloi_Infosys_Certificate.jpg',
     stack: [
       'Python',
       'Django',
