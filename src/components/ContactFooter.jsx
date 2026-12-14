@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Check,
   Copy,
@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { SectionHeadingReveal } from './ScrollPrimitives';
 
 const CHAT_PROMPTS = [
   {
@@ -39,6 +40,7 @@ export default function ContactFooter() {
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const [chatOpen, setChatOpen] = useState(false);
   const [chatHistory, setChatHistory] = useState([
@@ -80,15 +82,20 @@ export default function ContactFooter() {
   return (
     <>
       <section id="contact" className="container-editorial contact-section">
-        <div>
-          <div className="editorial-eyebrow">CONTACT</div>
+        <SectionHeadingReveal eyebrow="CONTACT">
           <h2 className="editorial-title">
             Let&apos;s <span className="serif-italic-crimson">Connect</span>
           </h2>
-        </div>
+        </SectionHeadingReveal>
 
         <div className="contact-grid">
-          <div style={{ display: 'grid', gap: '1.15rem' }}>
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            style={{ display: 'grid', gap: '1.15rem' }}
+          >
             <p style={{ color: 'var(--ink-body)', maxWidth: '46ch' }}>
               Seeking entry-level Software Engineering, Full-Stack (Django / React), or Data Analytics opportunities. Feel free to reach out directly or grab my resume.
             </p>
@@ -97,8 +104,10 @@ export default function ContactFooter() {
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem' }}>
                 <Mail size={16} color="#8F7430" aria-hidden="true" />
                 <span style={{ fontWeight: 500 }}>{PROFILE.email}</span>
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                   onClick={handleCopyEmail}
                   style={{
                     display: 'inline-flex',
@@ -113,7 +122,7 @@ export default function ContactFooter() {
                 >
                   {copied ? <Check size={12} /> : <Copy size={12} />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
-                </button>
+                </motion.button>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
@@ -123,7 +132,8 @@ export default function ContactFooter() {
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', paddingTop: '0.25rem' }}>
-              <a
+              <motion.a
+                whileHover={{ y: -2 }}
                 href={PROFILE.github.url}
                 target="_blank"
                 rel="noreferrer"
@@ -132,8 +142,9 @@ export default function ContactFooter() {
               >
                 <Github size={15} aria-hidden="true" />
                 <span>GitHub</span>
-              </a>
-              <a
+              </motion.a>
+              <motion.a
+                whileHover={{ y: -2 }}
                 href={PROFILE.linkedin.url}
                 target="_blank"
                 rel="noreferrer"
@@ -142,8 +153,9 @@ export default function ContactFooter() {
               >
                 <Linkedin size={15} aria-hidden="true" />
                 <span>LinkedIn</span>
-              </a>
-              <a
+              </motion.a>
+              <motion.a
+                whileHover={{ y: -2 }}
                 href={PROFILE.resumeUrl}
                 download="Harsh_Mandloi_Resume.pdf"
                 className="btn-obsidian"
@@ -151,12 +163,20 @@ export default function ContactFooter() {
               >
                 <Download size={15} aria-hidden="true" />
                 <span>Download Resume</span>
-              </a>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
 
-          <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '0.8rem' }}>
-            <input
+          <motion.form
+            onSubmit={handleSubmit}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            style={{ display: 'grid', gap: '0.8rem' }}
+          >
+            <motion.input
+              whileFocus={{ scale: 1.01 }}
               type="text"
               required
               placeholder="Your Name"
@@ -165,7 +185,8 @@ export default function ContactFooter() {
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
-            <input
+            <motion.input
+              whileFocus={{ scale: 1.01 }}
               type="email"
               required
               placeholder="Your Email"
@@ -174,7 +195,8 @@ export default function ContactFooter() {
               value={senderEmail}
               onChange={(e) => setSenderEmail(e.target.value)}
             />
-            <textarea
+            <motion.textarea
+              whileFocus={{ scale: 1.01 }}
               rows={3}
               required
               placeholder="Tell me about the role or project..."
@@ -184,15 +206,26 @@ export default function ContactFooter() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             />
-            <button type="submit" className="btn-obsidian">
+            <motion.button
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              type="submit"
+              className="btn-obsidian"
+            >
               <Send size={15} aria-hidden="true" />
               <span>{submitted ? 'Email Draft Opened!' : 'Send Message'}</span>
-            </button>
-          </form>
+            </motion.button>
+          </motion.form>
         </div>
       </section>
 
-      <footer className="editorial-footer">
+      <motion.footer
+        className="editorial-footer"
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.3 }}
+        transition={{ duration: 0.45 }}
+      >
         <div className="container-editorial footer-inner">
           <nav aria-label="Footer navigation" style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem' }}>
             <a href="#home">Home</a>
@@ -205,20 +238,60 @@ export default function ContactFooter() {
               Resume
             </a>
           </nav>
-          <span>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</span>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            {[
+              { href: PROFILE.github.url, label: 'GitHub', icon: Github, external: true },
+              { href: PROFILE.linkedin.url, label: 'LinkedIn', icon: Linkedin, external: true },
+              { href: `mailto:${PROFILE.email}`, label: 'Email', icon: Mail, external: false },
+            ].map((social, idx) => {
+              const Icon = social.icon;
+              return (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target={social.external ? '_blank' : undefined}
+                  rel={social.external ? 'noreferrer' : undefined}
+                  aria-label={social.label}
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: false, amount: 0.3 }}
+                  transition={{ duration: 0.3, delay: idx * 0.07 }}
+                  whileHover={{ y: -3, scale: 1.12 }}
+                  style={{
+                    width: '32px',
+                    height: '32px',
+                    borderRadius: '999px',
+                    background: '#FAF5E4',
+                    border: '1px solid #E3D6B0',
+                    color: '#1C1B17',
+                    display: 'grid',
+                    placeItems: 'center',
+                  }}
+                >
+                  <Icon size={15} aria-hidden="true" />
+                </motion.a>
+              );
+            })}
+            <span style={{ marginLeft: '0.25rem' }}>
+              © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
+            </span>
+          </div>
         </div>
-      </footer>
+      </motion.footer>
 
       {/* Floating Portfolio Assistant Button & Drawer */}
-      <button
+      <motion.button
         type="button"
         className="chat-fab"
+        whileHover={{ scale: 1.07 }}
+        whileTap={{ scale: 0.94 }}
         onClick={() => setChatOpen((prev) => !prev)}
         aria-label={chatOpen ? "Close Harsh's portfolio assistant" : "Open Harsh's portfolio assistant"}
         aria-expanded={chatOpen}
       >
         {chatOpen ? <X size={21} /> : <MessageCircle size={21} />}
-      </button>
+      </motion.button>
 
       <AnimatePresence>
         {chatOpen && (

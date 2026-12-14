@@ -1,28 +1,53 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { EXPERIENCE } from '../data/portfolioData';
+import { SectionHeadingReveal } from './ScrollPrimitives';
 
 export default function ExperienceSection() {
   const item = EXPERIENCE[0];
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="experience" className="container-editorial journey-section">
-      <div>
-        <div className="editorial-eyebrow">EXPERIENCE</div>
+    <section
+      id="experience"
+      className="container-editorial journey-section"
+      style={{ overflow: 'hidden' }}
+    >
+      <SectionHeadingReveal eyebrow="EXPERIENCE">
         <h2 className="editorial-title">
           Professional <span className="serif-italic-crimson">Journey</span>
         </h2>
-      </div>
+      </SectionHeadingReveal>
 
-      <div className="journey-list">
-        <motion.article
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4 }}
-          className="journey-row"
-        >
-          <div>
+      <div className="journey-list" style={{ position: 'relative' }}>
+        <article className="journey-row">
+          {/* Left Timeline Node: Slides in from left */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            style={{ position: 'relative', paddingLeft: '1.15rem' }}
+          >
+            {/* Animated Vertical Timeline Accent */}
+            <motion.span
+              aria-hidden="true"
+              initial={shouldReduceMotion ? false : { scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: '0.25rem',
+                bottom: '0.25rem',
+                width: '2px',
+                transformOrigin: 'top',
+                background: 'linear-gradient(180deg, #8F7430, #E3D6B0)',
+                borderRadius: '999px',
+              }}
+            />
+
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.65rem' }}>
               <span
                 style={{
@@ -60,7 +85,8 @@ export default function ExperienceSection() {
 
             {item.repoUrl && (
               <div style={{ marginTop: '0.65rem' }}>
-                <a
+                <motion.a
+                  whileHover={{ y: -2 }}
                   href={item.repoUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -80,22 +106,41 @@ export default function ExperienceSection() {
                   <Github size={13} aria-hidden="true" />
                   <span>GitHub Repository</span>
                   <ArrowUpRight size={13} color="#8F7430" aria-hidden="true" />
-                </a>
+                </motion.a>
               </div>
             )}
-          </div>
+          </motion.div>
 
+          {/* Right Highlights: Slides in from alternating directions */}
           <div>
             <ul className="editorial-bullets">
-              {item.highlights.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
+              {item.highlights.map((bullet, idx) => (
+                <motion.li
+                  key={bullet}
+                  initial={
+                    shouldReduceMotion ? false : { opacity: 0, x: idx % 2 === 0 ? 28 : -20 }
+                  }
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false, amount: 0.25 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {bullet}
+                </motion.li>
               ))}
             </ul>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '1.1rem' }}>
-              {item.stack.map((tech) => (
-                <span
+              {item.stack.map((tech, idx) => (
+                <motion.span
                   key={tech}
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.88 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: false, amount: 0.25 }}
+                  transition={{ duration: 0.25, delay: idx * 0.035 }}
                   style={{
                     padding: '0.22rem 0.65rem',
                     borderRadius: '999px',
@@ -106,11 +151,11 @@ export default function ExperienceSection() {
                   }}
                 >
                   {tech}
-                </span>
+                </motion.span>
               ))}
             </div>
           </div>
-        </motion.article>
+        </article>
       </div>
     </section>
   );

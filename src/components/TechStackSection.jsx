@@ -1,10 +1,19 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CORE_CONCEPTS, TECH_CATEGORIES, TECH_STACKS } from '../data/portfolioData';
 import ScrollRotatingStackBadge from './ScrollRotatingStackBadge';
+import { SectionHeadingReveal, TiltCard } from './ScrollPrimitives';
+
+const DOMAIN_BARS = [
+  { label: 'Python, Django & REST APIs', pct: 90 },
+  { label: 'React.js, HTML5, CSS3 & JavaScript', pct: 86 },
+  { label: 'PostgreSQL, MySQL & SQL Querying', pct: 84 },
+  { label: 'Data Analytics (Pandas, NumPy, Tableau)', pct: 80 },
+];
 
 export default function TechStackSection() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const shouldReduceMotion = useReducedMotion();
 
   const specialized = TECH_STACKS.filter((item) =>
     ['python', 'cpp', 'c', 'sql', 'django', 'postgresql', 'pandas-numpy', 'gemini'].includes(
@@ -29,12 +38,11 @@ export default function TechStackSection() {
           marginBottom: '2.5rem',
         }}
       >
-        <div>
-          <div className="editorial-eyebrow">TECHNICAL ARSENAL</div>
+        <SectionHeadingReveal eyebrow="TECHNICAL ARSENAL">
           <h2 className="editorial-title">
             Skills &amp; <span className="serif-italic-crimson">Tech Stack</span>
           </h2>
-        </div>
+        </SectionHeadingReveal>
 
         <div className="editorial-tabs" role="tablist" aria-label="Filter skills by category">
           {TECH_CATEGORIES.map((category) => {
@@ -71,24 +79,25 @@ export default function TechStackSection() {
           </div>
           <div className="skills-grid-8">
             {specialized.map((tech, idx) => (
-              <motion.div
+              <TiltCard
                 key={`spec-${tech.id}`}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.28, delay: idx * 0.03 }}
+                maxTilt={8}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.92 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.32, delay: idx * 0.04 }}
                 className="skill-cell"
                 title={tech.summary}
               >
                 <ScrollRotatingStackBadge id={tech.id} size={48} iconSize={24} index={idx} />
                 <span className="skill-cell-name">{tech.name}</span>
-              </motion.div>
+              </TiltCard>
             ))}
           </div>
         </div>
       )}
 
-      {/* Core / Filtered Stack 8-Column Grid with Circular Scroll-Rotating Boundaries */}
+      {/* Core / Filtered Stack 8-Column Grid with Circular Scroll-Rotating Boundaries & Subtle 3D Tilt */}
       <div>
         <div className="editorial-eyebrow" style={{ marginBottom: '0.25rem' }}>
           {activeCategory === 'all'
@@ -98,28 +107,83 @@ export default function TechStackSection() {
         <motion.div layout className="skills-grid-8">
           <AnimatePresence mode="popLayout">
             {filteredStacks.map((tech, idx) => (
-              <motion.div
+              <TiltCard
                 key={tech.id}
+                maxTilt={8}
                 layout
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9, y: 14 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.15 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.22 }}
+                transition={{ duration: 0.28, delay: Math.min(idx * 0.025, 0.3) }}
                 className="skill-cell"
                 title={tech.summary}
               >
                 <ScrollRotatingStackBadge id={tech.id} size={48} iconSize={24} index={idx} />
                 <span className="skill-cell-name">{tech.name}</span>
-              </motion.div>
+              </TiltCard>
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
 
+      {/* Animated Domain Strength Bars (animate when scrolled into view) */}
+      <div
+        style={{
+          marginTop: '3.25rem',
+          padding: '1.5rem',
+          borderRadius: '1rem',
+          background: '#FAF5E4',
+          border: '1px solid #E3D6B0',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+          gap: '1.1rem 1.75rem',
+        }}
+      >
+        {DOMAIN_BARS.map((bar, idx) => (
+          <div key={bar.label}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                fontSize: '0.8rem',
+                fontWeight: 600,
+                color: 'var(--ink-dark)',
+                marginBottom: '0.4rem',
+              }}
+            >
+              <span>{bar.label}</span>
+              <span style={{ color: '#8F7430' }}>{bar.pct}%</span>
+            </div>
+            <div
+              style={{
+                height: '6px',
+                borderRadius: '999px',
+                background: '#FFFFFF',
+                border: '1px solid #E3D6B0',
+                overflow: 'hidden',
+              }}
+            >
+              <motion.div
+                initial={shouldReduceMotion ? { width: `${bar.pct}%` } : { width: 0 }}
+                whileInView={{ width: `${bar.pct}%` }}
+                viewport={{ once: false, amount: 0.4 }}
+                transition={{ duration: 0.75, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  height: '100%',
+                  borderRadius: '999px',
+                  background: 'linear-gradient(90deg, #D9BA64, #8F7430)',
+                }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
       {/* Core Concepts Footnote */}
       <div
         style={{
-          marginTop: '3rem',
+          marginTop: '2.25rem',
           paddingTop: '1.5rem',
           borderTop: '1px solid #EAE0C2',
           display: 'flex',
@@ -141,9 +205,14 @@ export default function TechStackSection() {
           CORE CONCEPTS
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-          {CORE_CONCEPTS.map((concept) => (
-            <span
+          {CORE_CONCEPTS.map((concept, idx) => (
+            <motion.span
               key={concept}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.3 }}
+              transition={{ duration: 0.28, delay: idx * 0.04 }}
+              whileHover={{ y: -2 }}
               style={{
                 padding: '0.25rem 0.7rem',
                 borderRadius: '999px',
@@ -154,7 +223,7 @@ export default function TechStackSection() {
               }}
             >
               {concept}
-            </span>
+            </motion.span>
           ))}
         </div>
       </div>

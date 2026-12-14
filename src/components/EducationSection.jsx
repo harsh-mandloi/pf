@@ -1,25 +1,27 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Award, ShieldCheck } from 'lucide-react';
 import { CERTIFICATIONS, EDUCATION } from '../data/portfolioData';
+import { SectionHeadingReveal } from './ScrollPrimitives';
 
 export default function EducationSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="education" className="container-editorial journey-section">
-      <div>
-        <div className="editorial-eyebrow">EDUCATION</div>
+      <SectionHeadingReveal eyebrow="EDUCATION">
         <h2 className="editorial-title">
           Academic <span className="serif-italic-crimson">Foundation</span>
         </h2>
-      </div>
+      </SectionHeadingReveal>
 
       <div className="journey-list">
         {EDUCATION.map((edu, idx) => (
           <motion.article
             key={edu.id}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.35, delay: idx * 0.08 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.22 }}
+            transition={{ duration: 0.45, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="journey-row"
           >
             <div>
@@ -59,9 +61,9 @@ export default function EducationSection() {
                   <div className="gpa-track" aria-label="CGPA 7.35 out of 10">
                     <motion.div
                       className="gpa-fill"
-                      initial={{ width: 0 }}
+                      initial={shouldReduceMotion ? { width: '73.5%' } : { width: 0 }}
                       whileInView={{ width: '73.5%' }}
-                      viewport={{ once: true }}
+                      viewport={{ once: false, amount: 0.4 }}
                       transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
@@ -83,9 +85,13 @@ export default function EducationSection() {
                 Focus &amp; Coursework
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                {edu.coursework.map((course) => (
-                  <span
+                {edu.coursework.map((course, cIdx) => (
+                  <motion.span
                     key={course}
+                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: false, amount: 0.3 }}
+                    transition={{ duration: 0.25, delay: cIdx * 0.04 }}
                     style={{
                       padding: '0.28rem 0.75rem',
                       borderRadius: '999px',
@@ -96,7 +102,7 @@ export default function EducationSection() {
                     }}
                   >
                     {course}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </div>
@@ -106,19 +112,25 @@ export default function EducationSection() {
 
       {/* Certifications Strip */}
       <div style={{ marginTop: '3.5rem', paddingTop: '2.5rem', borderTop: '1px solid #EAE0C2' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.4 }}
+          transition={{ duration: 0.35 }}
+          style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}
+        >
           <Award size={18} color="#8F7430" aria-hidden="true" />
           <h3 style={{ fontSize: '1.25rem', fontWeight: 600 }}>Verified Certifications</h3>
-        </div>
+        </motion.div>
 
         <div className="cert-grid-2">
           {CERTIFICATIONS.map((cert, idx) => (
             <motion.div
               key={cert.title}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: idx * 0.05 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94, y: 14 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.35, delay: idx * 0.06 }}
               className="cert-row-card"
             >
               <ShieldCheck size={18} color="#8F7430" style={{ flexShrink: 0 }} aria-hidden="true" />

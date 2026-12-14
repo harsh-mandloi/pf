@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Bot, Eye, Github, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
+import { SectionHeadingReveal, TiltCard } from './ScrollPrimitives';
 
 const FILTERS = ['All', 'Full-Stack & AI', 'React & Vision', 'Django & PostgreSQL'];
 
@@ -223,6 +224,7 @@ function ProjectMockupPreview({ projectId }) {
 export default function ProjectsSection() {
   const [selected, setSelected] = useState('All');
   const [activeProject, setActiveProject] = useState(null);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (!activeProject) return undefined;
@@ -247,12 +249,11 @@ export default function ProjectsSection() {
           gap: '1.25rem',
         }}
       >
-        <div>
-          <div className="editorial-eyebrow">WORK</div>
+        <SectionHeadingReveal eyebrow="WORK">
           <h2 className="editorial-title">
             Featured <span className="serif-italic-crimson">Projects</span>
           </h2>
-        </div>
+        </SectionHeadingReveal>
 
         <div className="editorial-tabs" role="tablist" aria-label="Filter projects">
           {FILTERS.map((cat) => {
@@ -283,15 +284,16 @@ export default function ProjectsSection() {
 
       <motion.div layout className="projects-grid">
         <AnimatePresence mode="popLayout">
-          {filtered.map((project) => (
-            <motion.article
+          {filtered.map((project, idx) => (
+            <TiltCard
               key={project.id}
+              maxTilt={5}
               layout
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 28, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.16 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.42, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="project-article"
               onClick={() => setActiveProject(project)}
               tabIndex={0}
@@ -351,7 +353,7 @@ export default function ProjectsSection() {
                   </div>
                 )}
               </div>
-            </motion.article>
+            </TiltCard>
           ))}
         </AnimatePresence>
       </motion.div>

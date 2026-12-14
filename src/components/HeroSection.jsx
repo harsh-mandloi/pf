@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Code2, Github, Linkedin, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import ScrollRotatingStackBadge from './ScrollRotatingStackBadge';
@@ -43,8 +49,25 @@ const HEX_ROWS = [
   },
 ];
 
+const CREDENTIALS = [
+  'Infosys Limited',
+  'Medicaps University',
+  'Django & React.js',
+  'Data Analytics',
+];
+
 export default function HeroSection() {
   const [lineIdx, setLineIdx] = useState(0);
+  const heroRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const dialParallaxY = useTransform(scrollYProgress, [0, 1], [0, 75]);
+  const cardParallaxY = useTransform(scrollYProgress, [0, 1], [0, -28]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -54,14 +77,15 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section id="home">
-      {/* Cream Editorial Display Header with Circular Tick-Dial Backdrop */}
+    <section id="home" ref={heroRef}>
+      {/* Cream Editorial Display Header with Parallax Circular Tick-Dial Backdrop */}
       <div className="container-editorial hero-header-cream">
-        <svg
+        <motion.svg
           className="hero-dial-bg"
           viewBox="0 0 400 400"
           fill="none"
           aria-hidden="true"
+          style={shouldReduceMotion ? undefined : { y: dialParallaxY, x: '-50%' }}
         >
           <g className="dial-spin">
             <circle
@@ -82,18 +106,39 @@ export default function HeroSection() {
             />
             <circle cx="322" cy="316" r="5" stroke="#8F7430" strokeWidth="1.5" fill="#FAF5E4" />
           </g>
-        </svg>
+        </motion.svg>
 
-        <motion.h1
-          className="hero-wordmark"
-          initial={{ opacity: 0, y: 18 }}
+        <h1 className="hero-wordmark" aria-label="HARSH MANDLOI">
+          <span style={{ display: 'inline-flex', overflow: 'hidden', verticalAlign: 'bottom' }}>
+            <motion.span
+              initial={shouldReduceMotion ? false : { y: '105%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              style={{ display: 'inline-block' }}
+            >
+              HARSH
+            </motion.span>
+          </span>{' '}
+          <span style={{ display: 'inline-flex', overflow: 'hidden', verticalAlign: 'bottom' }}>
+            <motion.span
+              initial={shouldReduceMotion ? false : { y: '105%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              style={{ display: 'inline-block' }}
+            >
+              MANDLOI
+            </motion.span>
+          </span>
+        </h1>
+
+        <motion.div
+          className="hero-tagline"
+          style={{ minHeight: '2rem' }}
+          aria-live="polite"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, delay: 0.25 }}
         >
-          HARSH MANDLOI
-        </motion.h1>
-
-        <div className="hero-tagline" style={{ minHeight: '2rem' }} aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.p
               key={DYNAMIC_LINES[lineIdx]}
@@ -105,24 +150,31 @@ export default function HeroSection() {
               {DYNAMIC_LINES[lineIdx]}
             </motion.p>
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Signature Crimson Hero Band */}
+      {/* Off-White Yellow Hero Band */}
       <div className="crimson-band">
         <div className="container-editorial crimson-grid">
-          {/* Left Column: KPIs, Headline, Description, Pill CTAs */}
+          {/* Left Column: Staggered KPIs, Headline, Description, Pill CTAs */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="hero-kpis">
-              {HERO_KPIS.map((kpi) => (
-                <div key={kpi.label}>
+              {HERO_KPIS.map((kpi, idx) => (
+                <motion.div
+                  key={kpi.label}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.25 }}
+                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                >
                   <div className="kpi-num">{kpi.value}</div>
                   <div className="kpi-label">{kpi.label}</div>
-                </div>
+                </motion.div>
               ))}
             </div>
 
@@ -146,12 +198,14 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Center Column: Overlapping Editorial Identity Card */}
+          {/* Center Column: Overlapping Editorial Identity Card with Parallax Lift */}
           <motion.div
             className="hero-centerpiece"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.18 }}
+            style={shouldReduceMotion ? undefined : { y: cardParallaxY }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 26, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <div
               style={{
@@ -265,12 +319,13 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: 3-Row Staggered White Hexagon Tech Honeycomb */}
+          {/* Right Column: Floating 3-Row Staggered Hexagon Tech Honeycomb */}
           <motion.div
             className="hex-honeycomb"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55, delay: 0.2 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, x: 22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
             aria-label="Core Technologies Honeycomb"
           >
             {HEX_ROWS.map((row, rowIdx) => (
@@ -280,14 +335,23 @@ export default function HeroSection() {
                     key={item.id}
                     href="#skills"
                     className="hex-tile"
-                    initial={{ opacity: 0, scale: 0.86 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    whileHover={{ y: -6, scale: 1.06 }}
+                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    animate={
+                      shouldReduceMotion
+                        ? undefined
+                        : { y: [0, rowIdx % 2 === 0 ? -4 : 4, 0] }
+                    }
+                    whileHover={{ y: -6, scale: 1.07 }}
                     transition={{
-                      type: 'spring',
-                      stiffness: 320,
-                      damping: 22,
-                      delay: 0.25 + (rowIdx * 3 + idx) * 0.045,
+                      y: {
+                        duration: 3.6 + idx * 0.4,
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                      },
+                      opacity: { duration: 0.35, delay: (rowIdx * 3 + idx) * 0.04 },
+                      scale: { type: 'spring', stiffness: 320, damping: 22 },
                     }}
                   >
                     <ScrollRotatingStackBadge
@@ -305,9 +369,15 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Professional Credentials Strip */}
+      {/* Professional Credentials Strip (Bidirectional Scroll Reveal) */}
       <div className="container-editorial cred-strip">
-        <div className="cred-heading-line">
+        <motion.div
+          className="cred-heading-line"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.5 }}
+          transition={{ duration: 0.4 }}
+        >
           <span className="cred-line" aria-hidden="true" />
           <span
             style={{
@@ -321,13 +391,21 @@ export default function HeroSection() {
             EXPERIENCE &amp; CREDENTIALS
           </span>
           <span className="cred-line" aria-hidden="true" />
-        </div>
+        </motion.div>
 
         <div className="cred-logos">
-          <span className="cred-wordmark">Infosys Limited</span>
-          <span className="cred-wordmark">Medicaps University</span>
-          <span className="cred-wordmark">Django &amp; React.js</span>
-          <span className="cred-wordmark">Data Analytics</span>
+          {CREDENTIALS.map((cred, idx) => (
+            <motion.span
+              key={cred}
+              className="cred-wordmark"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 0.9, y: 0 }}
+              viewport={{ once: false, amount: 0.4 }}
+              transition={{ duration: 0.35, delay: idx * 0.07 }}
+            >
+              {cred}
+            </motion.span>
+          ))}
         </div>
       </div>
     </section>
