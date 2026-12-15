@@ -20,7 +20,7 @@ export default function EducationSection() {
             key={edu.id}
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: false, amount: 'some' }}
+            viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
             transition={{ duration: 0.45, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="journey-row"
           >
@@ -63,7 +63,7 @@ export default function EducationSection() {
                       className="gpa-fill"
                       initial={shouldReduceMotion ? { width: '73.5%' } : { width: 0 }}
                       whileInView={{ width: '73.5%' }}
-                      viewport={{ once: false, amount: 0.4 }}
+                      viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
                       transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
@@ -90,7 +90,7 @@ export default function EducationSection() {
                     key={course}
                     initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: false, amount: 0.3 }}
+                    viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
                     transition={{ duration: 0.25, delay: cIdx * 0.04 }}
                     style={{
                       padding: '0.28rem 0.75rem',
@@ -115,7 +115,7 @@ export default function EducationSection() {
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.4 }}
+          viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
           transition={{ duration: 0.35 }}
           style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}
         >
@@ -129,7 +129,7 @@ export default function EducationSection() {
               key={cert.title}
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94, y: 14 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: false, amount: 'some' }}
+              viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
               transition={{ duration: 0.35, delay: idx * 0.06 }}
               className="cert-row-card"
             >

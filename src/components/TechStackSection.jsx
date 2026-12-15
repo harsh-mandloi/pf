@@ -84,7 +84,7 @@ export default function TechStackSection() {
                 maxTilt={8}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.92 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
                 transition={{ duration: 0.32, delay: idx * 0.04 }}
                 className="skill-cell"
                 title={tech.summary}
@@ -113,7 +113,7 @@ export default function TechStackSection() {
                 layout
                 initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9, y: 14 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.28, delay: Math.min(idx * 0.025, 0.3) }}
                 className="skill-cell"
@@ -167,7 +167,7 @@ export default function TechStackSection() {
               <motion.div
                 initial={shouldReduceMotion ? { width: `${bar.pct}%` } : { width: 0 }}
                 whileInView={{ width: `${bar.pct}%` }}
-                viewport={{ once: false, amount: 0.4 }}
+                viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
                 transition={{ duration: 0.75, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                   height: '100%',
@@ -210,7 +210,7 @@ export default function TechStackSection() {
               key={concept}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.3 }}
+              viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
               transition={{ duration: 0.28, delay: idx * 0.04 }}
               whileHover={{ y: -2 }}
               style={{

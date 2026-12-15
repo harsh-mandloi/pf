@@ -1,7 +1,8 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 
 /**
- * Masked baseline text reveal that animates smoothly on scroll down & up.
+ * Masked baseline text reveal that animates smoothly on scroll down & up,
+ * with generous viewport margin so headings never get stuck invisible on mobile.
  */
 export function SectionHeadingReveal({ eyebrow, children, align = 'left' }) {
   const shouldReduceMotion = useReducedMotion();
@@ -11,20 +12,20 @@ export function SectionHeadingReveal({ eyebrow, children, align = 'left' }) {
       {eyebrow && (
         <motion.div
           className="editorial-eyebrow"
-          initial={shouldReduceMotion ? false : { opacity: 0, x: -14 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.45 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
         >
           {eyebrow}
         </motion.div>
       )}
       <div style={{ overflow: 'hidden', paddingBottom: '0.12em' }}>
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: '100%' }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.45 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
         >
           {children}
         </motion.div>

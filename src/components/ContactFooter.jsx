@@ -92,7 +92,7 @@ export default function ContactFooter() {
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
+            viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
             transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
             style={{ display: 'grid', gap: '1.15rem' }}
           >
@@ -171,7 +171,7 @@ export default function ContactFooter() {
             onSubmit={handleSubmit}
             initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
+            viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
             transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             style={{ display: 'grid', gap: '0.8rem' }}
           >
@@ -223,7 +223,7 @@ export default function ContactFooter() {
         className="editorial-footer"
         initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.3 }}
+        viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
         transition={{ duration: 0.45 }}
       >
         <div className="container-editorial footer-inner">
@@ -255,7 +255,7 @@ export default function ContactFooter() {
                   aria-label={social.label}
                   initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: false, amount: 0.3 }}
+                  viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
                   transition={{ duration: 0.3, delay: idx * 0.07 }}
                   whileHover={{ y: -3, scale: 1.12 }}
                   style={{

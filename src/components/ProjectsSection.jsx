@@ -94,8 +94,16 @@ function ProjectMockupPreview({ projectId }) {
           fontSize: '0.68rem',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.35rem' }}>
-          <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+          <span
+            style={{
+              fontWeight: 700,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.3rem',
+              whiteSpace: 'nowrap',
+            }}
+          >
             <Eye size={13} color="#8F7430" /> Deepfake Detector
           </span>
           <span
@@ -109,10 +117,11 @@ function ProjectMockupPreview({ projectId }) {
               border: '1px solid #D9CA9E',
               color: '#1C1B17',
               fontWeight: 600,
-              fontSize: '0.57rem',
+              fontSize: '0.55rem',
+              whiteSpace: 'nowrap',
             }}
           >
-            <Github size={10} /> harsh-mandloi/deepfake-analysis
+            <Github size={10} /> deepfake-analysis
           </span>
         </div>
 
@@ -291,7 +300,7 @@ export default function ProjectsSection() {
               layout
               initial={shouldReduceMotion ? false : { opacity: 0, y: 28, scale: 0.95 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.16 }}
+              viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.42, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="project-article"

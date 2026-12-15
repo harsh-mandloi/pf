@@ -160,7 +160,7 @@ export default function HeroSection() {
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, x: -22 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="hero-kpis">
@@ -169,7 +169,7 @@ export default function HeroSection() {
                   key={kpi.label}
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.25 }}
+                  viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
                 >
                   <div className="kpi-num">{kpi.value}</div>
@@ -204,7 +204,7 @@ export default function HeroSection() {
             style={shouldReduceMotion ? undefined : { y: cardParallaxY }}
             initial={shouldReduceMotion ? false : { opacity: 0, y: 26, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
             transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <div
@@ -324,7 +324,7 @@ export default function HeroSection() {
             className="hex-honeycomb"
             initial={shouldReduceMotion ? false : { opacity: 0, x: 22 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
             transition={{ duration: 0.55 }}
             aria-label="Core Technologies Honeycomb"
           >
@@ -337,7 +337,7 @@ export default function HeroSection() {
                     className="hex-tile"
                     initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85 }}
                     whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: false, amount: 0.15 }}
+                    viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
                     animate={
                       shouldReduceMotion
                         ? undefined
@@ -375,7 +375,7 @@ export default function HeroSection() {
           className="cred-heading-line"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.5 }}
+          viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
           transition={{ duration: 0.4 }}
         >
           <span className="cred-line" aria-hidden="true" />
@@ -400,7 +400,7 @@ export default function HeroSection() {
               className="cred-wordmark"
               initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 0.9, y: 0 }}
-              viewport={{ once: false, amount: 0.4 }}
+              viewport={{ once: false, amount: 'some', margin: '100px 0px 100px 0px' }}
               transition={{ duration: 0.35, delay: idx * 0.07 }}
             >
               {cred}
